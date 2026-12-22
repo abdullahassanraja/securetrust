@@ -12,6 +12,7 @@
 - [x] Security event view, audit chain/checkpoint verification, key rotation.
 - [x] Six isolated backend functional demonstrations, run-all/reset and JSON evidence export.
 - [x] Backend regression tests, Vite build configuration, Docker and documentation.
+- [x] Vercel Flask entrypoint, frontend CDN build, environment-based cloud keys, PostgreSQL URL normalization, Redis-backed signed checkpoints and deployment guide. Hosted PostgreSQL/Redis integration remains unverified until services are connected.
 
 ## Remaining from the full master brief
 

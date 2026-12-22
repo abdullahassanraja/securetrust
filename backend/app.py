@@ -1,5 +1,6 @@
 """SecureTrust local teaching application. All cryptography uses established libraries."""
 import os, io, json, secrets, hashlib, base64, uuid, time
+import threading
 from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
@@ -73,15 +74,32 @@ class Event(db.Model):
     hash = db.Column(db.String, nullable=False)
 
 def create_app(config=None):
-    app = Flask(__name__)
+    cloud=os.getenv('VERCEL')=='1'
+    if cloud:
+        required=['DATABASE_URL','REDIS_URL','SESSION_SECRET','MASTER_KEY','AUDIT_SIGNING_KEY']
+        missing=[key for key in required if not os.getenv(key)]
+        if missing: raise RuntimeError('Missing deployment configuration: '+', '.join(missing))
+        if not os.environ['DATABASE_URL'].startswith(('postgres://','postgresql://','postgresql+psycopg://')):
+            raise RuntimeError('Vercel requires a persistent PostgreSQL DATABASE_URL, not local SQLite.')
+    instance=os.getenv('SECURETRUST_INSTANCE_PATH') or ('/tmp/securetrust' if cloud else None)
+    app = Flask(__name__,**({'instance_path':instance} if instance else {}))
     Path(app.instance_path).mkdir(exist_ok=True)
     def local_secret(name, length=32):
+        if name=='audit.key' and os.getenv('AUDIT_SIGNING_KEY'):
+            key=base64.b64decode(os.environ['AUDIT_SIGNING_KEY'],validate=True)
+            if len(key)!=32: raise RuntimeError('AUDIT_SIGNING_KEY must encode exactly 32 bytes.')
+            return key
+        if cloud: raise RuntimeError('Runtime secrets must be supplied through environment variables.')
         path = Path(app.instance_path) / name
         if not path.exists(): path.write_bytes(secrets.token_bytes(length))
         return path.read_bytes()
-    app.config.update(SECRET_KEY=os.getenv('SESSION_SECRET') or local_secret('session.key'), SQLALCHEMY_DATABASE_URI=os.getenv('DATABASE_URL','sqlite:///securetrust.db'), MAX_CONTENT_LENGTH=12*1024*1024, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=os.getenv('HTTPS')=='1', PERMANENT_SESSION_LIFETIME=1800)
+    database=os.getenv('DATABASE_URL','sqlite:///securetrust.db')
+    for prefix in ('postgres://','postgresql://'):
+        if database.startswith(prefix): database='postgresql+psycopg://'+database[len(prefix):]
+    app.config.update(SECRET_KEY=os.getenv('SESSION_SECRET') or local_secret('session.key'), SQLALCHEMY_DATABASE_URI=database, MAX_CONTENT_LENGTH=(4 if cloud else 12)*1024*1024, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=cloud or os.getenv('HTTPS')=='1', PERMANENT_SESSION_LIFETIME=1800, SQLALCHEMY_ENGINE_OPTIONS={'pool_pre_ping':True})
     if config: app.config.update(config)
     master = base64.b64decode(os.environ['MASTER_KEY']) if os.getenv('MASTER_KEY') else local_secret('master.key')
+    if len(master)!=32: raise RuntimeError('MASTER_KEY must encode exactly 32 bytes.')
     aead = AESGCM(master)
     def seal(data, aad=b''):
         n=secrets.token_bytes(12); return n+aead.encrypt(n,data,aad)
@@ -89,17 +107,41 @@ def create_app(config=None):
     db.init_app(app); Migrate(app,db)
     limiter=Limiter(get_remote_address,app=app,storage_uri=os.getenv('REDIS_URL','memory://'),default_limits=['300 per minute'])
     app.extensions['securetrust_limiter']=limiter
+    checkpoint_url=os.getenv('AUDIT_CHECKPOINT_REDIS_URL') or (os.getenv('REDIS_URL') if cloud else None)
+    checkpoint_store=None
+    if checkpoint_url:
+        import redis
+        checkpoint_store=redis.Redis.from_url(checkpoint_url,decode_responses=True,socket_timeout=10)
+    namespace=os.getenv('AUDIT_NAMESPACE','securetrust')
+    checkpoint_name=namespace+':audit:checkpoint'
+    local_lock=threading.RLock()
+    def audit_lock():
+        return checkpoint_store.lock(namespace+':audit:lock',timeout=120,blocking_timeout=15) if checkpoint_store else local_lock
+    def write_checkpoint(value):
+        if checkpoint_store:
+            checkpoint_store.set(checkpoint_name,json.dumps(value))
+        else:
+            destination=Path(app.instance_path)/'checkpoint.json'
+            temporary=destination.with_suffix('.tmp')
+            temporary.write_text(json.dumps(value)); temporary.replace(destination)
+    def read_checkpoint():
+        if checkpoint_store:
+            value=checkpoint_store.get(checkpoint_name)
+            return json.loads(value) if value else None
+        path=Path(app.instance_path)/'checkpoint.json'
+        return json.loads(path.read_text()) if path.exists() else None
     def event(kind, target='', outcome='success', institution=None):
-        last=db.session.query(Event).order_by(Event.id.desc()).first()
-        prev=last.hash if last else '0'*64
-        body=dict(timestamp=now(),actor=(session.get('uid','public') if has_request_context() else 'system'),type=kind,target=target,outcome=outcome)
-        e=Event(institution=institution,body=body,previous=prev,hash=digest(prev.encode()+canonical(body)))
-        db.session.add(e); db.session.commit()
-        # External checkpoint catches truncation/rewrites when the DB alone is modified.
-        checkpoint={'id':e.id,'hash':e.hash}
-        key=Ed25519PrivateKey.from_private_bytes(local_secret('audit.key'))
-        checkpoint['signature']=base64.b64encode(key.sign(canonical(checkpoint))).decode()
-        (Path(app.instance_path)/'checkpoint.json').write_text(json.dumps(checkpoint))
+        with audit_lock():
+            last=db.session.query(Event).order_by(Event.id.desc()).first()
+            prev=last.hash if last else '0'*64
+            body=dict(timestamp=now(),actor=(session.get('uid','public') if has_request_context() else 'system'),type=kind,target=target,outcome=outcome)
+            e=Event(institution=institution,body=body,previous=prev,hash=digest(prev.encode()+canonical(body)))
+            db.session.add(e); db.session.commit()
+            # A separately stored signed checkpoint detects database-only rewrites.
+            checkpoint={'id':e.id,'hash':e.hash}
+            key=Ed25519PrivateKey.from_private_bytes(local_secret('audit.key'))
+            checkpoint['signature']=base64.b64encode(key.sign(canonical(checkpoint))).decode()
+            write_checkpoint(checkpoint)
     def current(): return db.session.get(User,session.get('uid')) if session.get('uid') else None
     def auth(roles=None):
         def decorator(fn):
@@ -155,7 +197,7 @@ def create_app(config=None):
             if not session.get('csrf') or not secrets.compare_digest(token,session['csrf']): abort(403,description='Refresh this page and try again.')
     @app.after_request
     def headers(response):
-        response.headers.update({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'"})
+        response.headers.update({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; frame-ancestors 'none'"})
         return response
     @app.errorhandler(400)
     @app.errorhandler(401)
@@ -168,7 +210,15 @@ def create_app(config=None):
     @app.get('/api/session')
     def get_session():
         if 'csrf' not in session: session['csrf']=secrets.token_urlsafe(32)
-        u=current(); return jsonify(csrf=session['csrf'],user=dict(id=u.id,name=u.name,email=u.email,role=u.role,institution=db.session.get(Institution,u.institution).name) if u else None)
+        u=current(); return jsonify(csrf=session['csrf'],upload_limit_mb=app.config['MAX_CONTENT_LENGTH']//(1024*1024),user=dict(id=u.id,name=u.name,email=u.email,role=u.role,institution=db.session.get(Institution,u.institution).name) if u else None)
+    @app.get('/api/health')
+    def health():
+        try:
+            db.session.execute(db.text('SELECT 1'))
+            if checkpoint_store: checkpoint_store.ping()
+            return jsonify(status='ok')
+        except Exception:
+            db.session.rollback(); return jsonify(status='unavailable'),503
     @app.post('/api/login')
     @limiter.limit('5 per minute')
     def login():
@@ -318,10 +368,10 @@ def create_app(config=None):
         for e in rows:
             if e.previous!=previous or e.hash!=digest(previous.encode()+canonical(e.body)): valid=False; break
             previous=e.hash
-        checkpoint_path=Path(app.instance_path)/'checkpoint.json'
-        checkpoint_valid=not rows and not checkpoint_path.exists()
-        if checkpoint_path.exists():
-            checkpoint=json.loads(checkpoint_path.read_text()); sig=base64.b64decode(checkpoint.pop('signature'))
+        checkpoint=read_checkpoint()
+        checkpoint_valid=not rows and checkpoint is None
+        if checkpoint is not None:
+            sig=base64.b64decode(checkpoint.pop('signature'))
             try:
                 Ed25519PrivateKey.from_private_bytes(local_secret('audit.key')).public_key().verify(sig,canonical(checkpoint))
                 checkpoint_valid=bool(rows) and checkpoint=={'id':rows[-1].id,'hash':rows[-1].hash}

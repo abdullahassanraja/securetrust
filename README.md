@@ -1,5 +1,7 @@
 # SecureTrust 2.0
 
+Deploying online? Follow the [complete Vercel setup guide](docs/VERCEL_DEPLOYMENT.md). Import the repository root as a Flask project; PostgreSQL, Redis and persistent environment keys are required for the full app.
+
 **Trust. On record.** A semester project for issuing, privately sharing and verifying academic PDFs. React/TypeScript + Flask, with an animated, minimal public site and institutional dashboard.
 
 ## Run locally

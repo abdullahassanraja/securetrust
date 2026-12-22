@@ -9,3 +9,6 @@ instance/
 .deps/
 work/
 *.tsbuildinfo
+.vercel/
+public/
+.env.*.local

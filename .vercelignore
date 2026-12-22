@@ -1,0 +1,12 @@
+.git
+.venv
+.deps
+**/.deps
+**/node_modules
+**/instance
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+work
+.env
+.env.*.local

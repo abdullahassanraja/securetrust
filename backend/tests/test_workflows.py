@@ -151,3 +151,21 @@ def test_recipient_account_normalization_and_wrong_institution(setup):
     assert c.post('/api/documents',headers=h,data=fields).status_code==201
     fields={'title':'Transcript','owner':'outsider@test.local','file':(io.BytesIO(pdf()),'test.pdf','application/pdf')}
     assert c.post('/api/documents',headers=h,data=fields).status_code==400
+
+def test_deployment_health_and_upload_limit(setup):
+    _,c=setup
+    assert c.get('/api/health').json=={'status':'ok'}
+    assert c.get('/api/session').json['upload_limit_mb']==12
+
+def test_vercel_rejects_missing_persistent_configuration(monkeypatch):
+    monkeypatch.setenv('VERCEL','1')
+    for key in ['DATABASE_URL','REDIS_URL','SESSION_SECRET','MASTER_KEY','AUDIT_SIGNING_KEY']:
+        monkeypatch.delenv(key,raising=False)
+    with pytest.raises(RuntimeError,match='Missing deployment configuration'):
+        create_app()
+
+def test_environment_secrets_do_not_create_key_files(setup,tmp_path,monkeypatch):
+    _,c=setup
+    monkeypatch.setenv('AUDIT_SIGNING_KEY',__import__('base64').b64encode(secrets.token_bytes(32)).decode())
+    issue(c)
+    assert not (tmp_path/'audit.key').exists()

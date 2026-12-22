@@ -68,6 +68,7 @@ type Result = {
   checks: { name: string; passed: boolean | null }[];
 };
 let csrf = "";
+let uploadLimitMB = 12;
 async function api(path: string, body?: unknown) {
   const response = await fetch("/api" + path, {
     credentials: "same-origin",
@@ -143,6 +144,7 @@ function App() {
     try {
       const s = await api("/session");
       csrf = s.csrf;
+      uploadLimitMB = s.upload_limit_mb || 12;
       setUser(s.user);
     } catch (e) {
       notify((e as Error).message);
@@ -1056,7 +1058,8 @@ function Verify({ go }: { go: (p: string) => void }) {
           </label>
           <FileInput file={file} setFile={setFile} />
           <p className="micro">
-            PDF optional. Required to check file integrity. Maximum 12 MB.
+            PDF optional. Required to check file integrity. Maximum{" "}
+            {uploadLimitMB} MB.
           </p>
           {error && (
             <p className="error" role="alert">
