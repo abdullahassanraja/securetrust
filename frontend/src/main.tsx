@@ -1402,12 +1402,12 @@ function Workspace({
                           <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
                             <stop
                               offset="0%"
-                              stopColor="#d4d4d8"
+                              stopColor="#d4d4d4"
                               stopOpacity={0.4}
                             />
                             <stop
                               offset="100%"
-                              stopColor="#d4d4d8"
+                              stopColor="#d4d4d4"
                               stopOpacity={0}
                             />
                           </linearGradient>
@@ -1416,19 +1416,19 @@ function Workspace({
                           dataKey="day"
                           axisLine={false}
                           tickLine={false}
-                          tick={{ fontSize: 11, fill: "#929298" }}
+                          tick={{ fontSize: 11, fill: "#929292" }}
                         />
                         <Tooltip
                           contentStyle={{
-                            background: "#202023",
-                            border: "1px solid #45454a",
+                            background: "#202020",
+                            border: "1px solid #454545",
                             borderRadius: 8,
                           }}
                         />
                         <Area
                           type="monotone"
                           dataKey="checks"
-                          stroke="#eeeeef"
+                          stroke="#eeeeee"
                           strokeWidth={2}
                           fill="url(#fill)"
                         />
@@ -1443,7 +1443,7 @@ function Workspace({
                   <span className="eyebrow">LAYERED BY DESIGN</span>
                   <h3>
                     Trust is more than
-                    <br />a green check.
+                    <br />a checkmark.
                   </h3>
                   <p>
                     Encryption protects the file.
