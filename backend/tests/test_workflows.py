@@ -137,3 +137,17 @@ def test_signup_validation_and_duplicate(setup):
     assert c.post('/api/signup',headers=h,json=payload).status_code==201
     h={'X-CSRF-Token':c.get('/api/session').json['csrf']}
     assert c.post('/api/signup',headers=h,json=payload).status_code==409
+
+def test_recipient_picker_is_institution_scoped(setup):
+    _,c=setup
+    login(c,'issuer'); rows=c.get('/api/recipients').json
+    assert [s['account'] for s in rows]==['student@test.local']
+    login(c,'outsider');assert c.get('/api/recipients').json==[]
+    login(c,'student');assert c.get('/api/recipients').status_code==403
+
+def test_recipient_account_normalization_and_wrong_institution(setup):
+    _,c=setup; h=login(c,'issuer')
+    fields={'title':'Transcript','owner':'  STUDENT@TEST.LOCAL  ','file':(io.BytesIO(pdf()),'test.pdf','application/pdf')}
+    assert c.post('/api/documents',headers=h,data=fields).status_code==201
+    fields={'title':'Transcript','owner':'outsider@test.local','file':(io.BytesIO(pdf()),'test.pdf','application/pdf')}
+    assert c.post('/api/documents',headers=h,data=fields).status_code==400

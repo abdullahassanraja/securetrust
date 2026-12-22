@@ -227,11 +227,19 @@ def create_app(config=None):
         q=Document.query.filter_by(institution=u.institution)
         if u.role=='student': q=q.filter_by(owner=u.id)
         return jsonify([doc_json(d) for d in q.all()])
+    @app.get('/api/recipients')
+    @auth(['admin','issuer'])
+    def recipients(u):
+        students=User.query.filter_by(institution=u.institution,role='student').order_by(User.name).all()
+        return jsonify([dict(id=s.id,name=s.name,account=s.email) for s in students])
     @app.post('/api/documents')
     @auth(['admin','issuer'])
     def upload(u):
-        data=pdf_bytes(); owner=User.query.filter_by(email=request.form.get('owner'),institution=u.institution).first()
-        if not owner: abort(400,description='Owner must be a registered member of your institution.')
+        data=pdf_bytes()
+        account=str(request.form.get('owner','')).strip().lower()
+        if account and '@' not in account: account += '@accounts.securetrust.local'
+        owner=User.query.filter_by(email=account,institution=u.institution).first()
+        if not owner: abort(400,description='Select an existing recipient from your institution. Reopen the upload form to refresh the student list.')
         title=request.form.get('title','').strip()[:150]
         if not title: abort(400,description='Document title is required.')
         expires=request.form.get('expires')

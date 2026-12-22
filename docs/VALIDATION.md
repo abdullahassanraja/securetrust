@@ -2,7 +2,7 @@
 
 Executed locally on 22 December 2026.
 
-- Backend: **15 tests passed**. Exact PDF issuance/verification/download, modified PDF rejection, reference-only result, ciphertext storage, cross-institution and role restrictions, CSRF, unauthenticated access, bounded single-use sharing, revocation, invalid PDF rejection, authorized text comparison, signed audit checkpoint mismatch, six synthetic lab checks, password login/logout and privileged authenticator enrollment/replay.
+- Backend: **17 tests passed**. Exact PDF issuance/verification/download, modified PDF rejection, reference-only result, ciphertext storage, cross-institution and role restrictions, CSRF, unauthenticated access, bounded single-use sharing, revocation, invalid PDF rejection, authorized text comparison, signed audit checkpoint mismatch, six synthetic lab checks, password login/logout and privileged authenticator enrollment/replay.
 - Frontend: TypeScript and Vite production build executed. Vendor chunks split into React, motion and charts.
 - Browser: inspected rendered landing page; logged in as seeded student; confirmed dashboard with three actual seeded records; inspected mobile and 1440-pixel desktop layouts; executed Run All Checks and observed six backend-generated evidence results; verified a public reference and observed the explicit “Record Verified — File Not Checked” result.
 - Local preview: frontend at http://127.0.0.1:5175 and API at http://127.0.0.1:5001 during authoring. Normal Vite startup defaults to port 5173. API defaults to port 5001. Port 5000 was unreliable in this environment.

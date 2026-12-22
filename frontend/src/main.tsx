@@ -1667,6 +1667,26 @@ function Issue({
   const [file, setFile] = useState<File | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const [recipients, setRecipients] = useState<
+    { id: string; name: string; account: string }[]
+  >([]);
+  const [recipientsLoading, setRecipientsLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    api("/recipients")
+      .then((data) => {
+        if (active) setRecipients(data);
+      })
+      .catch((e) => {
+        if (active) setError(e.message);
+      })
+      .finally(() => {
+        if (active) setRecipientsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <>
       <span className="eyebrow">CREATE A TRUSTED RECORD</span>
@@ -1702,13 +1722,30 @@ function Issue({
           />
         </label>
         <label>
-          Owner email
-          <input
+          Recipient
+          <select
             name="owner"
             required
-            type="email"
-            placeholder="student@securetrust.local"
-          />
+            defaultValue=""
+            disabled={recipientsLoading}
+          >
+            <option value="" disabled>
+              {recipientsLoading
+                ? "Loading students…"
+                : "Choose a student in your institution"}
+            </option>
+            {recipients.map((student) => (
+              <option key={student.id} value={student.account}>
+                {student.name} — {student.account}
+              </option>
+            ))}
+          </select>
+          {!recipientsLoading && !recipients.length && (
+            <span className="optional">
+              No students found. A student must sign up before you can issue
+              their document.
+            </span>
+          )}
         </label>
         <div className="form-grid">
           <label>
@@ -1727,7 +1764,10 @@ function Issue({
         </div>
         <FileInput file={file} setFile={setFile} />
         {error && <p className="error">{error}</p>}
-        <button disabled={busy} className="button yellow full">
+        <button
+          disabled={busy || recipientsLoading || !recipients.length}
+          className="button yellow full"
+        >
           {busy ? <Loader2 className="spin" /> : "Issue securely"}
           <ShieldCheck size={18} />
         </button>

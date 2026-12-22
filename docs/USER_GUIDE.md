@@ -6,7 +6,7 @@ Choose **Sign up**. Enter your name, a username and a password of at least 12 ch
 
 ## 2. Get an official document
 
-Open **How it works** in the sidebar and copy your internal account reference. Give it to the issuer. An administrator or issuer signs in with their password and authenticator code, chooses **Issue document**, enters that reference as the owner, and uploads the original PDF. Public sign-up cannot grant issuer or administrator access.
+Open **How it works** in the sidebar and copy your internal account reference. Give it to the issuer. An administrator or issuer signs in with their password and authenticator code, chooses **Issue document**, selects that student from the Recipient list, and uploads the original PDF. Public sign-up cannot grant issuer or administrator access.
 
 ## 3. Understand what the backend does
 
