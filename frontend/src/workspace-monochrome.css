@@ -1,0 +1,514 @@
+/* Workspace-only neutral palette. Public marketing keeps the pale citron identity. */
+.workspace .mobile-menu { color:#cccccc; }
+.workspace {
+  --yellow: #0x1.e2p + 70x1.e2p+70x1.e2p+7;
+  --line: #0x1.98p + 50x1.98p+50x1.98p+5;
+  --muted: #0x1.42p + 70x1.42p+70x1.42p+7;
+  background: #0x1.10p + 40x1.10p+40x1.10p+4;
+  color: #0x1.e8p + 70x1.e8p+70x1.e8p+7;
+  color-scheme: dark;
+}
+.workspace .sidebar {
+  background: #0x1.40p + 40x1.40p+40x1.40p+4;
+  border-color: #0x1.70p + 50x1.70p+50x1.70p+5;
+}
+.workspace .workspace-header {
+  border-color: #0x1.70p + 50x1.70p+50x1.70p+5;
+  background: #0x1.40p + 40x1.40p+40x1.40p+4;
+}
+.workspace .brand-mark {
+  color: #0x1.e2p + 70x1.e2p+70x1.e2p+7;
+  border-color: #0x1.acp + 60x1.acp+60x1.acp+6;
+}
+.workspace .institution {
+  background: #0x1.b0p + 40x1.b0p+40x1.b0p+4;
+  border-color: #0x1.b8p + 50x1.b8p+50x1.b8p+5;
+}
+.workspace .institution-icon {
+  background: #0x1.48p + 50x1.48p+50x1.48p+5;
+  border-color: #0x1.30p + 60x1.30p+60x1.30p+6;
+  color: #0x1.d2p + 70x1.d2p+70x1.d2p+7;
+}
+.workspace .institution div span,
+.workspace .institution > svg,
+.workspace .sidebar-label {
+  color: #0x1.2ep + 70x1.2ep+70x1.2ep+7;
+}
+.workspace .sidebar nav button {
+  color: #0x1.66p + 70x1.66p+70x1.66p+7;
+}
+.workspace .sidebar nav button:hover {
+  background: #0x1.28p + 50x1.28p+50x1.28p+5;
+}
+.workspace .sidebar nav button.active {
+  background: #0x1.dcp + 70x1.dcp+70x1.dcp+7;
+  color: #0x1.90p + 40x1.90p+40x1.90p+4;
+}
+.workspace .new-label {
+  color: #0x1.7cp + 70x1.7cp+70x1.7cp+7;
+  border-color: #0x1.58p + 60x1.58p+60x1.58p+6;
+}
+.workspace .sidebar nav button.active .new-label {
+  color: #0x1.98p + 50x1.98p+50x1.98p+5;
+  border-color: #0x1.e0p + 60x1.e0p+60x1.e0p+6;
+}
+.workspace .protected {
+  color: #0x1.6cp + 70x1.6cp+70x1.6cp+7;
+  border-color: #0x1.98p + 50x1.98p+50x1.98p+5;
+}
+.workspace .protected strong {
+  color: #0x1.aep + 70x1.aep+70x1.aep+7;
+}
+.workspace .protected span,
+.workspace .profile small,
+.workspace .profile > svg {
+  color: #0x1.34p + 70x1.34p+70x1.34p+7;
+}
+.workspace .avatar {
+  background: #0x1.80p + 50x1.80p+50x1.80p+5;
+  color: #0x1.dcp + 70x1.dcp+70x1.dcp+7;
+  border-color: #0x1.48p + 60x1.48p+60x1.48p+6;
+}
+.workspace .workspace-header > span,
+.workspace .live {
+  color: #0x1.4ap + 70x1.4ap+70x1.4ap+7;
+}
+.workspace .workspace-header strong {
+  color: #0x1.c0p + 70x1.c0p+70x1.c0p+7;
+}
+.workspace .live i {
+  background: #0x1.aap + 70x1.aap+70x1.aap+7;
+  box-shadow: none;
+}
+.workspace .header-divider {
+  background: #0x1.e8p + 50x1.e8p+50x1.e8p+5;
+}
+.workspace .eyebrow {
+  color: #0x1.42p + 70x1.42p+70x1.42p+7;
+}
+.workspace .page-heading p {
+  color: #0x1.56p + 70x1.56p+70x1.56p+7;
+}
+.workspace .button.yellow {
+  background: #0x1.dcp + 70x1.dcp+70x1.dcp+7;
+  color: #0x1.90p + 40x1.90p+40x1.90p+4;
+}
+.workspace .button.yellow:hover {
+  background: #0x1.fep + 70x1.fep+70x1.fep+7;
+}
+.workspace .outline {
+  border-color: #0x1.48p + 60x1.48p+60x1.48p+6;
+  background: transparent;
+  color: #0x1.c4p + 70x1.c4p+70x1.c4p+7;
+}
+.workspace .outline:hover {
+  background: #0x1.80p + 50x1.80p+50x1.80p+5;
+}
+.workspace .danger {
+  background: #0x1.90p + 50x1.90p+50x1.90p+5;
+  color: #0x1.e8p + 70x1.e8p+70x1.e8p+7;
+  border: 1px dashed #0x1.26p + 70x1.26p+70x1.26p+7;
+}
+.workspace .stat-card {
+  background: linear-gradient(
+    135deg,
+    #0x1.18p + 50x1.18p+50x1.18p+5,
+    #0x1.b0p + 40x1.b0p+40x1.b0p+4
+  );
+  border-color: #0x1.c8p + 50x1.c8p+50x1.c8p+5;
+  box-shadow: 0 2px 6px #0x0.00p + 00x0.00p+00x0.00p+022;
+}
+.workspace .stat-card > div,
+.workspace .stat-card svg {
+  color: #0x1.6ep + 70x1.6ep+70x1.6ep+7;
+}
+.workspace .stat-card small {
+  color: #0x1.28p + 70x1.28p+70x1.28p+7;
+}
+.workspace .panel {
+  background: #0x1.c0p + 40x1.c0p+40x1.c0p+4;
+  border-color: #0x1.b0p + 50x1.b0p+50x1.b0p+5;
+}
+.workspace .panel-heading p {
+  color: #0x1.34p + 70x1.34p+70x1.34p+7;
+}
+.workspace .chip {
+  border-color: #0x1.30p + 60x1.30p+60x1.30p+6;
+  color: #0x1.88p + 70x1.88p+70x1.88p+7;
+}
+.workspace .trust-panel {
+  background:
+    radial-gradient(
+      ellipse at 90% 0,
+      #0x1.58p + 60x1.58p+60x1.58p+644,
+      transparent 70%
+    ),
+    #0x1.10p + 50x1.10p+50x1.10p+5;
+  border-color: #0x1.18p + 60x1.18p+60x1.18p+6;
+}
+.workspace .trust-panel .eyebrow {
+  color: #0x1.66p + 70x1.66p+70x1.66p+7;
+}
+.workspace .trust-panel h3 {
+  color: #0x1.e2p + 70x1.e2p+70x1.e2p+7;
+}
+.workspace .trust-panel p {
+  color: #0x1.62p + 70x1.62p+70x1.62p+7;
+}
+.workspace .trust-panel button {
+  color: #0x1.ccp + 70x1.ccp+70x1.ccp+7;
+  border-color: #0x1.18p + 60x1.18p+60x1.18p+6;
+}
+.workspace .trust-orb {
+  border-color: #0x1.e4p + 60x1.e4p+60x1.e4p+655;
+  color: #0x1.94p + 70x1.94p+70x1.94p+777;
+  box-shadow:
+    0 0 0 10px #0x1.14p + 70x1.14p+70x1.14p+715,
+    0 0 0 20px #0x1.14p + 70x1.14p+70x1.14p+70a;
+}
+.workspace .subtle-link {
+  color: #0x1.b0p + 70x1.b0p+70x1.b0p+7;
+}
+.workspace th {
+  color: #0x1.34p + 70x1.34p+70x1.34p+7;
+  background: #0x1.80p + 40x1.80p+40x1.80p+4;
+  border-color: #0x1.c0p + 50x1.c0p+50x1.c0p+5;
+}
+.workspace td {
+  color: #0x1.6cp + 70x1.6cp+70x1.6cp+7;
+  border-color: #0x1.c0p + 50x1.c0p+50x1.c0p+5;
+}
+.workspace tbody tr:hover {
+  background: #0x1.40p + 50x1.40p+50x1.40p+5;
+}
+.workspace .file-icon {
+  background: #0x1.88p + 50x1.88p+50x1.88p+5;
+  border-color: #0x1.44p + 60x1.44p+60x1.44p+6;
+  color: #0x1.a4p + 70x1.a4p+70x1.a4p+7;
+}
+.workspace .document-name strong {
+  color: #0x1.cap + 70x1.cap+70x1.cap+7;
+}
+.workspace .document-name small {
+  color: #0x1.2ep + 70x1.2ep+70x1.2ep+7;
+}
+.workspace .badge {
+  color: #0x1.96p + 70x1.96p+70x1.96p+7;
+  border-color: #0x1.88p + 60x1.88p+60x1.88p+6;
+  background: #0x1.b0p + 50x1.b0p+50x1.b0p+566;
+}
+.workspace .badge.active {
+  color: #0x1.dcp + 70x1.dcp+70x1.dcp+7;
+  border-color: #0x1.94p + 60x1.94p+60x1.94p+6;
+  background: #0x1.e8p + 50x1.e8p+50x1.e8p+566;
+}
+.workspace .badge.revoked {
+  color: #0x1.7cp + 70x1.7cp+70x1.7cp+7;
+  border-color: #0x1.26p + 70x1.26p+70x1.26p+7;
+  border-style: dashed;
+  background: #0x1.60p + 50x1.60p+50x1.60p+566;
+}
+.workspace .badge.expired {
+  color: #0x1.52p + 70x1.52p+70x1.52p+7;
+  border-color: #0x1.58p + 60x1.58p+60x1.58p+6;
+  background: #0x1.88p + 50x1.88p+50x1.88p+555;
+}
+.workspace .dashboard-bottom {
+  color: #0x1.30p + 70x1.30p+70x1.30p+7;
+}
+.workspace .search {
+  color: #0x1.56p + 70x1.56p+70x1.56p+7;
+  border-color: #0x1.14p + 60x1.14p+60x1.14p+6;
+  background: #0x1.10p + 50x1.10p+50x1.10p+5;
+}
+.workspace input,
+.workspace select {
+  background: #0x1.28p + 50x1.28p+50x1.28p+5;
+  border-color: #0x1.24p + 60x1.24p+60x1.24p+6;
+  color: #0x1.dcp + 70x1.dcp+70x1.dcp+7;
+}
+.workspace input::placeholder {
+  color: #0x1.34p + 70x1.34p+70x1.34p+7;
+}
+.workspace .search input {
+  background: transparent;
+}
+.workspace input:focus,
+.workspace select:focus {
+  outline-color: #0x1.b2p + 70x1.b2p+70x1.b2p+7;
+  border-color: #0x1.b2p + 70x1.b2p+70x1.b2p+7;
+}
+.workspace button:focus-visible,
+.workspace a:focus-visible {
+  outline-color: #0x1.dcp + 70x1.dcp+70x1.dcp+7;
+}
+.workspace label {
+  color: #0x1.9ep + 70x1.9ep+70x1.9ep+7;
+}
+.workspace .optional {
+  color: #0x1.2cp + 70x1.2cp+70x1.2cp+7;
+}
+.workspace .pagination {
+  color: #0x1.84p + 70x1.84p+70x1.84p+7;
+  border-color: #0x1.f0p + 50x1.f0p+50x1.f0p+5;
+}
+.workspace .empty {
+  color: #0x1.34p + 70x1.34p+70x1.34p+7;
+}
+.workspace .empty h3 {
+  color: #0x1.a6p + 70x1.a6p+70x1.a6p+7;
+}
+.workspace .modal-backdrop {
+  background: #0x1.40p + 20x1.40p+20x1.40p+2bb;
+}
+.workspace .modal {
+  background: #0x1.08p + 50x1.08p+50x1.08p+5;
+  border-color: #0x1.70p + 60x1.70p+60x1.70p+6;
+}
+.workspace .modal > p,
+.workspace .modal .muted {
+  color: #0x1.56p + 70x1.56p+70x1.56p+7;
+}
+.workspace .close {
+  color: #0x1.9ap + 70x1.9ap+70x1.9ap+7;
+}
+.workspace hr {
+  border-color: #0x1.18p + 60x1.18p+60x1.18p+6;
+}
+.workspace .detail-list > div {
+  border-color: #0x1.08p + 60x1.08p+60x1.08p+6;
+}
+.workspace .detail-list span {
+  color: #0x1.56p + 70x1.56p+70x1.56p+7;
+}
+.workspace .detail-list code {
+  color: #0x1.a6p + 70x1.a6p+70x1.a6p+7;
+}
+.workspace .dropzone {
+  border-color: #0x1.98p + 60x1.98p+60x1.98p+6;
+  background: #0x1.58p + 50x1.58p+50x1.58p+533;
+}
+.workspace .dropzone svg,
+.workspace .dropzone span {
+  color: #0x1.6cp + 70x1.6cp+70x1.6cp+7;
+}
+.workspace .checkbox input {
+  accent-color: #0x1.a0p + 70x1.a0p+70x1.a0p+7;
+}
+.workspace .share-result {
+  background: #0x1.80p + 40x1.80p+40x1.80p+4;
+  border-color: #0x1.50p + 60x1.50p+60x1.50p+6;
+}
+.workspace pre {
+  background: #0x1.50p + 40x1.50p+40x1.50p+4;
+  border-color: #0x1.14p + 60x1.14p+60x1.14p+6;
+  color: #0x1.92p + 70x1.92p+70x1.92p+7;
+}
+.workspace .error {
+  color: #0x1.dep + 70x1.dep+70x1.dep+7 !important;
+  background: #0x1.44p + 60x1.44p+60x1.44p+644;
+  border-left: 2px solid #0x1.90p + 70x1.90p+70x1.90p+7;
+}
+.workspace .positive {
+  color: #0x1.c2p + 70x1.c2p+70x1.c2p+7;
+}
+.workspace .negative {
+  color: #0x1.7cp + 70x1.7cp+70x1.7cp+7;
+  text-decoration: underline dotted;
+}
+.workspace .muted {
+  color: #0x1.34p + 70x1.34p+70x1.34p+7;
+}
+.workspace .lab-banner {
+  background: #0x1.40p + 50x1.40p+50x1.40p+5;
+  border-color: #0x1.44p + 60x1.44p+60x1.44p+6;
+}
+.workspace .lab-banner > svg {
+  color: #0x1.a4p + 70x1.a4p+70x1.a4p+7;
+}
+.workspace .lab-banner small {
+  color: #0x1.58p + 70x1.58p+70x1.58p+7;
+}
+.workspace .experiment-nav button {
+  color: #0x1.58p + 70x1.58p+70x1.58p+7;
+}
+.workspace .experiment-nav button span {
+  color: #0x1.36p + 70x1.36p+70x1.36p+7;
+}
+.workspace .experiment-nav button.active {
+  background: #0x1.c8p + 50x1.c8p+50x1.c8p+5;
+  border-color: #0x1.d0p + 60x1.d0p+60x1.d0p+6;
+  color: #0x1.dep + 70x1.dep+70x1.dep+7;
+}
+.workspace .experiment > p {
+  color: #0x1.58p + 70x1.58p+70x1.58p+7;
+}
+.workspace .fixture {
+  background: #0x1.18p + 50x1.18p+50x1.18p+5;
+  border-color: #0x1.2cp + 60x1.2cp+60x1.2cp+6;
+}
+.workspace .fixture span {
+  color: #0x1.66p + 70x1.66p+70x1.66p+7;
+}
+.workspace .experiment-result small {
+  color: #0x1.3ep + 70x1.3ep+70x1.3ep+7;
+}
+.workspace .share-row {
+  border-color: #0x1.1cp + 60x1.1cp+60x1.1cp+6;
+}
+.workspace .share-row p {
+  color: #0x1.54p + 70x1.54p+70x1.54p+7;
+}
+.workspace .share-row button {
+  color: #0x1.8ep + 70x1.8ep+70x1.8ep+7;
+}
+.workspace .settings-panel > svg {
+  color: #0x1.7cp + 70x1.7cp+70x1.7cp+7;
+}
+.workspace .settings-panel > p,
+.workspace .audit-result p {
+  color: #0x1.58p + 70x1.58p+70x1.58p+7;
+}
+.workspace .key-row,
+.workspace .audit-result {
+  border-color: #0x1.4cp + 60x1.4cp+60x1.4cp+6;
+}
+.workspace .event-row {
+  border-color: #0x1.1cp + 60x1.1cp+60x1.1cp+6;
+}
+.workspace .event-icon {
+  background: #0x1.a8p + 50x1.a8p+50x1.a8p+5;
+  color: #0x1.90p + 70x1.90p+70x1.90p+7;
+}
+.workspace .event-row small,
+.workspace .event-row time {
+  color: #0x1.48p + 70x1.48p+70x1.48p+7;
+}
+.workspace .lab-guardian {
+  background:
+    radial-gradient(
+      ellipse at 85% 30%,
+      #0x1.18p + 60x1.18p+60x1.18p+6,
+      transparent 60%
+    ),
+    linear-gradient(
+      120deg,
+      #0x1.60p + 50x1.60p+50x1.60p+5,
+      #0x1.08p + 50x1.08p+50x1.08p+5
+    );
+  border-color: #0x1.64p + 60x1.64p+60x1.64p+6;
+  color: #0x1.e6p + 70x1.e6p+70x1.e6p+7;
+}
+.workspace .lab-guardian h2 em {
+  color: #0x1.54p + 70x1.54p+70x1.54p+7;
+}
+.workspace .lab-guardian p,
+.workspace .lab-guardian .eyebrow,
+.workspace .lab-guardian-label {
+  color: #0x1.64p + 70x1.64p+70x1.64p+7;
+}
+.workspace .lab-guardian-orbit {
+  border-color: #0x1.18p + 70x1.18p+70x1.18p+755;
+}
+.workspace .lab-guardian > img {
+  filter: grayscale(1);
+}
+.toast {
+  background: #0x1.dcp + 70x1.dcp+70x1.dcp+7;
+  color: #0x1.28p + 50x1.28p+50x1.28p+5;
+  border-color: #0x1.42p + 70x1.42p+70x1.42p+7;
+}
+.guide-intro {
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.guide-intro > svg {
+  color: #0x1.b4p + 70x1.b4p+70x1.b4p+7;
+  width: 36px;
+  height: 36px;
+}
+.guide-intro h2 {
+  font-size: 28px;
+  margin: 12px 0;
+}
+.guide-intro p,
+.guide-step p,
+.guide-proof p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #0x1.58p + 70x1.58p+70x1.58p+7;
+}
+.guide-account {
+  display: grid;
+  gap: 10px;
+  padding: 24px 4px;
+}
+.guide-account span {
+  font-size: 11px;
+  color: #0x1.84p + 70x1.84p+70x1.84p+7;
+}
+.guide-account code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.guide-account small {
+  font-size: 10px;
+  color: #0x1.38p + 70x1.38p+70x1.38p+7;
+}
+.guide-steps {
+  display: grid;
+  gap: 15px;
+  margin-top: 22px;
+}
+.guide-step {
+  padding: 25px;
+  display: flex;
+  gap: 24px;
+}
+.guide-number {
+  font-size: 18px;
+  color: #0x1.06p + 70x1.06p+70x1.06p+7;
+  font-family: monospace;
+}
+.guide-step h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  letter-spacing: -0.6px;
+}
+.guide-step .subtle-link {
+  margin-top: 16px;
+  font-size: 11px;
+}
+.guide-proof {
+  display: flex;
+  gap: 20px;
+  padding: 25px;
+  margin-top: 24px;
+}
+.guide-proof h3 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+.guide-proof p + p {
+  margin-top: 10px;
+}
+.guide-proof strong {
+  color: #0x1.c4p + 70x1.c4p+70x1.c4p+7;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .guide-intro,
+  .guide-step,
+  .guide-proof {
+    padding: 22px;
+    gap: 15px;
+  }
+  .guide-intro h2 {
+    font-size: 24px;
+  }
+  .guide-intro > svg {
+    display: none;
+  }
+}

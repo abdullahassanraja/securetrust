@@ -1,0 +1,72 @@
+/* User-provided modern marble artwork, kept separate from workspace colors. */
+.auth-story {
+  background:
+    linear-gradient(
+      180deg,
+      #141613aa 0%,
+      #14161388 30%,
+      #14161311 65%,
+      #141613bb 100%
+    ),
+    url("/images/odyssey-modern-lounge.png") 57% center/cover;
+  isolation: isolate;
+  min-height: 850px;
+}
+.auth-story:before {
+  background: linear-gradient(90deg, #11140a44, transparent);
+  z-index: 0;
+}
+.auth-story > a,
+.auth-story > button,
+.auth-story > div,
+.auth-story > .micro {
+  z-index: 2;
+  position: relative;
+}
+.auth-story > div:not(.signup-story-copy) {
+  align-self: flex-start;
+  margin-top: 35px;
+  margin-bottom: auto;
+}
+.auth-story h1 {
+  font-size: clamp(54px, 5.4vw, 85px);
+  text-shadow: 0 3px 24px #0005;
+}
+.auth-story p {
+  color: #f1f1dc;
+  text-shadow: 0 2px 12px #0008;
+}
+.auth-story .eyebrow {
+  color: #efefd9;
+}
+.auth-story .auth-emblem,
+.auth-story .signup-statue {
+  display: none;
+}
+.auth-story > .micro {
+  color: #f5f5dc;
+  font-size: 7px;
+  text-shadow: 0 2px 8px #000b;
+}
+.signup-story .signup-story-copy {
+  position: absolute;
+  top: 140px;
+  left: 9%;
+}
+.signup-story h1 {
+  font-size: clamp(47px, 4.3vw, 69px);
+}
+.signup-mobile-art {
+  border-radius: 12px;
+  background: #e6e6d7;
+}
+.signup-mobile-art img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+}
+@media (max-width: 800px) {
+  .auth-story {
+    display: none;
+  }
+}
