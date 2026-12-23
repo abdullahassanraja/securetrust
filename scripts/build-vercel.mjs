@@ -9,6 +9,8 @@ const source=resolve('frontend/dist');
 if(!existsSync(resolve(source,'index.html')))throw Error('Frontend output is missing.');
 mkdirSync('public',{recursive:true});
 cpSync(source,'public',{recursive:true});
+mkdirSync('backend/templates',{recursive:true});
+cpSync(resolve(source,'index.html'),'backend/templates/index.html');
 if(process.env.INITIALIZE_DATABASE==='1'){
   execFileSync('python',['scripts/initialize-cloud.py'],{stdio:'inherit'});
 }

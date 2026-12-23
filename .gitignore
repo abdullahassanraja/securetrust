@@ -11,4 +11,5 @@ work/
 *.tsbuildinfo
 .vercel/
 public/
+backend/templates/index.html
 .env.*.local
