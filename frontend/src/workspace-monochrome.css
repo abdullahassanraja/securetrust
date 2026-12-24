@@ -497,3 +497,19 @@
     display: none;
   }
 }
+
+.workspace .sign-out-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #484848;
+  border-radius: 8px;
+  background: #171717;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.workspace .sign-out-button:hover { background: #303030; }
+.workspace .sign-out-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.workspace .sign-out-button:disabled { opacity: .6; cursor: wait; }

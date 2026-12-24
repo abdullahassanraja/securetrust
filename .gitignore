@@ -13,3 +13,4 @@ work/
 public/
 backend/templates/index.html
 .env.*.local
+~$*.docx

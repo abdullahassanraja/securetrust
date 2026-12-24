@@ -1192,6 +1192,20 @@ function Workspace({
   useEffect(() => {
     load();
   }, [path]);
+  const [signingOut, setSigningOut] = useState(false);
+  const signOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await api("/logout", {});
+      await refresh();
+      go("/login");
+    } catch (e) {
+      notify((e as Error).message);
+    } finally {
+      setSigningOut(false);
+    }
+  };
   const title = navigation.find((n) => n[0] === path)?.[1] || "Overview";
   const filtered = docs.filter(
     (d) =>
@@ -1247,11 +1261,9 @@ function Workspace({
           </div>
           <button
             className="profile"
-            onClick={async () => {
-              await api("/logout", {});
-              await refresh();
-              go("/login");
-            }}
+            onClick={signOut}
+            disabled={signingOut}
+            aria-label="Sign out"
           >
             <span className="avatar">
               {user.name
@@ -1284,6 +1296,10 @@ function Workspace({
               <i /> System operational
             </span>
             <span className="header-divider" />
+            <button className="sign-out-button" onClick={signOut} disabled={signingOut}>
+              <LogOut size={16} />
+              {signingOut ? "Signing out…" : "Sign out"}
+            </button>
             <span className="avatar small">
               {user.name
                 .split(" ")
